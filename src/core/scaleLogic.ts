@@ -1,10 +1,9 @@
 export type DeviceType = 'phone' | 'tablet' | 'tv';
 
-export const getDeviceType = (width: number, height: number): DeviceType => {
-  const aspectRatio = height / width;
-  if (width >= 600 && aspectRatio <= 1.6) return 'tablet';
-  if (Math.min(width, height) >= 720 && Math.max(width, height) >= 1280 && aspectRatio > 1.6) return 'tv';
-  return 'phone';
+// This is a window layout classification, not a hardware model detector.
+export const getDeviceType = (width: number, height: number, isTV = false): DeviceType => {
+  if (isTV) return 'tv';
+  return Math.min(width, height) >= 600 ? 'tablet' : 'phone';
 };
 
 export const getScalingFactor = (deviceType: DeviceType): number => {

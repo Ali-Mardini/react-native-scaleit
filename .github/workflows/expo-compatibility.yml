@@ -23,6 +23,8 @@ jobs:
         run: npm install --save-dev expo@${{ matrix.sdk }}
       - name: Align React and React Native with Expo
         run: npx expo install react react-native @types/react --npm --dev
+      - name: Match test renderer to React
+        run: npm install --save-dev "react-test-renderer@$(node -p "require('react/package.json').version")"
       - run: npm ls expo react react-native @types/react
       - run: npm test -- --runInBand
       - run: npm run build

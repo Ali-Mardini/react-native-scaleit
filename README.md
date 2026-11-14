@@ -67,7 +67,9 @@ Returns helpers:
 - `verticalScale(size)`
 - `moderateScale(size, factor = 0.5)`
 - `fontScale(size)`
-- `screen.width`, `screen.height`
+- `screen.width`, `screen.height` (current app window, in logical units)
+- `deviceType`: window layout category (`phone`, `tablet`, or `tv`)
+- `isLandscape`, `pixelRatio`, `systemFontScale`
 - `platformSelect(iosVal, androidVal)`
 
 ---
@@ -178,7 +180,32 @@ export const theme = {
 
 ### 🧠 How It Works
 
-Device type is detected using screen dimensions and aspect ratio — no external libraries needed.
+Layout type uses the current window's shortest side: below 600 logical units is
+`phone`; 600 or above is `tablet`. TVs use React Native's `Platform.isTV` flag,
+not screen dimensions. Rotating a phone therefore does not turn it into a tablet.
+
+### iPhone Duo and other foldable devices
+
+`useResponsive()` and `useTokens()` react to window changes using React Native's
+[`useWindowDimensions`](https://reactnative.dev/docs/usewindowdimensions).
+Scaling helpers, spacing, fonts, radii, icons, and layout metadata update when the
+app window changes on folding, unfolding, rotation, or split-screen resizing.
+
+```tsx
+const { deviceType, isLandscape, screen } = useResponsive();
+const { spacing } = useTokens();
+const columns = deviceType === 'tablet' && isLandscape ? 2 : 1;
+```
+
+`deviceType` describes available layout space, not the physical device model.
+There is no iPhone model detection, hinge/posture API, or hard-coded Duo screen
+size. The app must receive the resized window from the OS; this library cannot
+remove OS compatibility letterboxing. Foldable transitions are covered by
+simulated window tests; physical iPhone Duo testing has not been performed.
+
+`fontScale(size)` retains the existing sizing formula. `systemFontScale` exposes
+the accessibility setting without multiplying it into font sizes, since React
+Native Text applies accessibility scaling by default.
 
 ### 🎯 Auto-scaled Tokens
 
