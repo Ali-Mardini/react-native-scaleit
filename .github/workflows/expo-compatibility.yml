@@ -1,0 +1,29 @@
+name: Expo compatibility
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  compatibility:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        sdk: [54, 55, 56, 57, 58]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install Expo SDK
+        run: npm install --no-save expo@${{ matrix.sdk }}
+      - name: Align React and React Native with Expo
+        run: npx expo install react react-native @types/react --npm
+      - run: npm ls expo react react-native @types/react
+      - run: npm test -- --runInBand
+      - run: npm run build
+      - run: npm pack --dry-run

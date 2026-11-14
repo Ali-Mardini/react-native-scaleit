@@ -20,6 +20,26 @@ Scale sizes, fonts, spacing, icons, and more — with zero dependencies.
 npm install react-native-scaleit
 ```
 
+## Expo compatibility
+
+Supports Expo SDK 54 and later using the React and React Native versions selected
+by your Expo SDK. SDK 54 uses React 19.1 and React Native 0.81
+([Expo release notes](https://expo.dev/changelog/sdk-54)).
+
+```bash
+npx expo install react-native-scaleit
+```
+
+Expo is an optional peer (`>=54.0.0`), so bare React Native projects do not need
+to install it. This package contains only JavaScript: no config plugin or native
+module is required. Existing React 18/19 and React Native 0.70+ peer ranges are
+preserved for bare React Native consumers.
+
+CI checks installation, TypeScript compilation, and unit tests with SDKs 54–58.
+The open-ended Expo peer range permits newer stable SDKs; it does not guarantee
+compatibility with untested future breaking changes. Native device testing is
+separate from these checks.
+
 ## 🚀 Usage
 
 ```tsx
