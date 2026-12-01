@@ -1,6 +1,6 @@
 {
   "name": "react-native-scaleit",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "A zero-dependency responsive scaling hook for React Native and Expo. Built-in support for tablets, TVs, and any screen size.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
